@@ -530,11 +530,12 @@
     }
   }
 </style>
-<!-- Asistentes que conversan: el carrusel y el video viven en conoce.icarticular.cl
-     (repo hipokratia-conversa). Aquí solo se muestran en un marco: arriba en celular,
-     bajo la portada en PC. Al tocar un avatar el marco pasa a pantalla completa. -->
+<!-- Banner de los asistentes: sus videos cortos (Ica, Ipo, Katia, Sophia) rotando. Viven en
+     conoce.icarticular.cl/?avatares=rotar (repo hipokratia-conversa). Arriba en celular, bajo la
+     portada en PC. Parte en movimiento con subtítulos; el ▶ grande lo pone con voz. -->
 <style>
-  .conoce-marco { display: block; width: 100%; height: 360px; border: 0; background: transparent; }
+  .conoce-marco { display: block; width: 100%; height: 560px; border: 0; background: #071426; }
+  @media (max-width: 767px) { .conoce-marco { height: 78svh; } }
   /* Celular: el carrusel va primero, bajo la barra fija; la portada sube */
   #conoce-cel:not(:empty) { padding-top: var(--nav-h); background: #fff; }
   #conoce-cel:not(:empty) + .hero { padding-top: 24px; }
@@ -548,8 +549,8 @@
     if (!lugar) return;
     var marco = document.createElement('iframe');
     marco.className = 'conoce-marco';
-    marco.src = CONOCE + '/?modo=carrusel';
-    marco.title = 'Conoce a nuestros asistentes: Ica, Ipo, Sophia y Katia';
+    marco.src = CONOCE + '/?avatares=rotar';
+    marco.title = 'Conoce a nuestros asistentes: Ica, Ipo, Katia y Sophia';
     marco.allow = 'autoplay';
     lugar.appendChild(marco);
     window.addEventListener('message', function (e) {
