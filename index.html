@@ -151,13 +151,14 @@
 
     /* ── CONTACTO ── */
     .contacto-box {
-      display: grid; grid-template-columns: 1.2fr 1fr; gap: 32px; align-items: center;
+      display: grid; grid-template-columns: 1fr; gap: 28px; align-items: start;
       background: var(--ink); color: var(--white); border-radius: 24px; padding: 44px;
     }
     .contacto-box .eyebrow { color: #9DBBDB; }
     .contacto-box .title { color: var(--white); }
     .contacto-box p { color: rgba(255,255,255,.72); }
-    .contacto-lista { display: flex; flex-direction: column; gap: 12px; }
+    .contacto-box > div:first-child { max-width: 640px; }
+    .contacto-lista { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
     .contacto-lista a {
       display: flex; align-items: center; gap: 12px; padding: 14px 16px; border-radius: 12px;
       background: rgba(255,255,255,.06); border: 1px solid rgba(255,255,255,.12);
@@ -190,7 +191,8 @@
       .hero-actions .btn { flex: 1; }
       .acciones, .trat-grid, .centros { grid-template-columns: 1fr; }
       .doc-grid { grid-template-columns: 1fr; }
-      .contacto-box { grid-template-columns: 1fr; padding: 28px 22px; }
+      .contacto-box { padding: 28px 22px; }
+      .contacto-lista { grid-template-columns: repeat(2, 1fr); }
       .pie-grid { grid-template-columns: 1fr; gap: 20px; }
 
       body { padding-bottom: calc(var(--tab-h) + env(safe-area-inset-bottom)); }
@@ -208,6 +210,9 @@
       .tabbar a.activo { color: var(--steel); }
       .tabbar a.reservar { color: var(--steel); }
       .tabbar a.reservar .icon { background: var(--steel); color: var(--white); border-radius: 10px; padding: 4px; width: 30px; height: 30px; }
+    }
+    @media (max-width: 600px) {
+      .contacto-lista { grid-template-columns: 1fr; }
     }
     @media (max-width: 520px) {
       .brand span { display: none; }
@@ -549,6 +554,10 @@
 <style>
   .conoce-marco { display: block; width: 100%; height: 560px; border: 0; background: #071426; }
   @media (max-width: 767px) { .conoce-marco { height: 78svh; } }
+  /* PC: el carrusel dentro del ancho de la página, separado de lo que sigue */
+  #conoce-pc:not(:empty) { max-width: 1120px; margin: 0 auto; padding: 0 20px; }
+  #conoce-pc .conoce-marco:not(.grande) { border-radius: 20px; }
+  #conoce-pc:not(:empty) + .necesitas { padding-top: 56px; }
   /* Celular: el carrusel va primero, bajo la barra fija; la portada sube */
   #conoce-cel:not(:empty) { padding-top: var(--nav-h); background: #fff; }
   #conoce-cel:not(:empty) + .hero { padding-top: 24px; }
